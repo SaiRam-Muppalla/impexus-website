@@ -3,9 +3,8 @@ import { Helmet } from "react-helmet-async";
 const SEOHead = () => (
   <Helmet>
     {/* Additional dynamic meta for SPA */}
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <meta name="googlebot" content="index, follow" />
-    <meta name="bingbot" content="index, follow" />
+    {/* Takedown: index/follow robots tags removed so SiteBanned's noindex applies.
+        Restore them when the site goes live again. */}
     <meta name="theme-color" content="#2563eb" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
