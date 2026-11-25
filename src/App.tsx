@@ -12,10 +12,10 @@ import ScrollProgress from "@/components/motion/ScrollProgress";
 import PageTransition from "@/components/motion/PageTransition";
 
 
-// Site is temporarily taken down — every route shows the takedown notice.
-// The original pages (Index, TopicPage, CaseStudies, NotFound) remain in
-// src/pages and can be restored by reverting the routes below.
-const SiteBanned  = lazy(() => import("./pages/SiteBanned"));
+const Index       = lazy(() => import("./pages/Index"));
+const TopicPage   = lazy(() => import("./pages/TopicPage"));
+const CaseStudies = lazy(() => import("./pages/CaseStudies"));
+const NotFound    = lazy(() => import("./pages/NotFound"));
 
 const queryClient = new QueryClient();
 
@@ -33,8 +33,12 @@ const App = () => (
             <Suspense fallback={<div className="min-h-screen" aria-busy="true" />}>
               <PageTransition>
                 <Routes>
-                  {/* Takedown: every URL shows the banned notice */}
-                  <Route path="*" element={<SiteBanned />} />
+                  <Route path="/" element={<Index />} />
+                  <Route path="/topic/:slug" element={<TopicPage />} />
+                  <Route path="/case-studies" element={<CaseStudies />} />
+
+                  {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+                  <Route path="*" element={<NotFound />} />
                 </Routes>
               </PageTransition>
             </Suspense>
